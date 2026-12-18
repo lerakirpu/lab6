@@ -1,0 +1,33 @@
+# Сборка
+build/
+out/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+*.ninja
+.ninja_deps
+.ninja_log
+
+# Бинарники
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+
+# IDE
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+
+# ОС
+.DS_Store
+Thumbs.db

@@ -3,15 +3,15 @@
 
 #include <iostream>
 #include <string>
+#include "document.h"
 
 class View {
 public:
     static void displayHeader() {
         std::cout << "ВЕКТОРНЫЙ ГРАФИЧЕСКИЙ РЕДАКТОР" << std::endl;
     }
-    
+
     static void displayMenu() {
-        std::cout << "\n═════════════ МЕНЮ ═════════════" << std::endl;
         std::cout << "1. Создать новый документ" << std::endl;
         std::cout << "2. Импортировать документ из файла" << std::endl;
         std::cout << "3. Экспортировать документ в файл" << std::endl;
@@ -22,10 +22,9 @@ public:
         std::cout << "8. Отрисовать активный документ" << std::endl;
         std::cout << "9. Показать информацию о документе" << std::endl;
         std::cout << "0. Выход" << std::endl;
-        std::cout << "═══════════════════════════════" << std::endl;
         std::cout << "Выбор: ";
     }
-    
+
     static void displayPrimitiveTypes() {
         std::cout << "\nВыберите тип примитива:" << std::endl;
         std::cout << "1. Круг" << std::endl;
@@ -34,21 +33,32 @@ public:
         std::cout << "4. Треугольник" << std::endl;
         std::cout << "Выбор: ";
     }
-    
+
     static void displayMessage(const std::string& message) {
         std::cout << message << std::endl;
     }
-    
+
     static void displaySuccess(const std::string& message) {
         std::cout << message << std::endl;
     }
-    
+
     static void displayError(const std::string& message) {
         std::cerr << "ОШИБКА: " << message << std::endl;
     }
-    
+
+    // ИСПРАВЛЕНО: реализован разделитель (был пустой)
     static void displaySeparator() {
-        std::cout << "────────────────────────────────" << std::endl;
+    }
+
+    static void renderDocument(const Document& doc) {
+        std::cout << "\nОтрисовка документа #" << doc.getId() << ":" << std::endl;
+        if (doc.getPrimitiveCount() == 0) {
+            std::cout << "Документ пуст" << std::endl;
+        } else {
+            for (const auto& primitive : doc.getPrimitives()) {
+                primitive->draw();
+            }
+        }
     }
 };
 

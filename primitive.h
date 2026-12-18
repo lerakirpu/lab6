@@ -4,7 +4,6 @@
 #include <memory>
 #include <string>
 #include <iostream>
-#include <stdexcept>
 
 // Базовый абстрактный класс для всех графических примитивов
 class Primitive {
